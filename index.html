@@ -4,588 +4,538 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="EQCONN is an independent software development studio creating practical digital products.">
-<title>EQCONN — Digital Innovation Studio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>EQCONN — Speed Logger</title>
 
 <style>
-:root {
-  --navy: #102b46;
-  --blue: #2674d9;
-  --blue-light: #eaf3ff;
-  --green: #16a36a;
-  --green-light: #e9f8f0;
-  --text: #172b3d;
-  --muted: #718096;
-  --border: #e8eef3;
-  --white: #ffffff;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #f8fbff;
+    color: #172b45;
+}
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--white);
-  color: var(--text);
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+        radial-gradient(circle at 78% 45%, rgba(68,190,170,.13), transparent 30%),
+        radial-gradient(circle at 15% 85%, rgba(71,139,235,.10), transparent 35%),
+        #ffffff;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+.page {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 8%;
+    position: relative;
+    overflow: hidden;
 }
 
-nav {
-  height: 82px;
-  padding: 0 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  background: rgba(255,255,255,.95);
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
 }
 
-.logo {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  font-size: 25px;
-  letter-spacing: 3px;
-  color: var(--navy);
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #183c63;
 }
 
-.logo span { color: var(--green); }
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  font-size: 13px;
-  color: var(--muted);
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #438de8, #25b99a);
+    box-shadow: 0 6px 16px rgba(49,135,190,.2);
 }
 
-.nav-right a:hover { color: var(--blue); }
-
-.nav-cta {
-  padding: 11px 18px;
-  color: white !important;
-  background: var(--blue);
-  border-radius: 6px;
+.header-label {
+    font-size: 12px;
+    color: #8a9bae;
+    font-weight: 600;
+    letter-spacing: 2px;
 }
 
-.hero {
-  max-width: 1250px;
-  margin: auto;
-  min-height: 650px;
-  padding: 75px 7%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 30px;
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    min-height: 0;
+}
+
+.content {
+    max-width: 510px;
+    z-index: 2;
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #eaf7f5;
+    color: #159b83;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 25px;
 }
 
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 2px;
-  background: var(--green);
+.dot {
+    width: 7px;
+    height: 7px;
+    background: #22b99a;
+    border-radius: 50%;
 }
 
 h1 {
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(44px, 5.3vw, 68px);
-  line-height: 1.1;
-  letter-spacing: -3px;
-  color: var(--navy);
-  margin: 25px 0;
+    font-size: clamp(42px, 5.2vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    color: #183451;
+    margin-bottom: 20px;
 }
 
-h1 span { color: var(--blue); }
-
-.intro {
-  max-width: 470px;
-  font-size: 15px;
-  line-height: 1.9;
-  color: var(--muted);
+h1 span {
+    background: linear-gradient(100deg, #438ce8, #22b99a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 32px;
+.description {
+    max-width: 430px;
+    color: #71849a;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 32px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px 22px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .2s ease;
+.download {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    padding: 15px 23px;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(110deg, #397fe0, #20ad99);
+    box-shadow: 0 12px 25px rgba(45,145,177,.22);
+    transition: .25s ease;
 }
 
-.btn-primary {
-  color: white;
-  background: var(--green);
-  box-shadow: 0 8px 20px #16a36a25;
+.download:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(45,145,177,.3);
 }
 
-.btn-primary:hover {
-  background: #118653;
-  transform: translateY(-3px);
+.play-icon {
+    font-size: 25px;
 }
 
-.btn-secondary {
-  color: var(--navy);
-  border: 1px solid var(--border);
-  background: white;
+.download small {
+    display: block;
+    font-size: 9px;
+    opacity: .85;
+    margin-bottom: 3px;
 }
 
-.btn-secondary:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+.download strong {
+    font-size: 14px;
 }
 
 .visual {
-  min-height: 450px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+    height: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    perspective: 1000px;
 }
 
-.visual::before {
-  content: "";
-  position: absolute;
-  width: 370px;
-  height: 370px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #e7f3ff 0%, #f5fbff 55%, transparent 72%);
+.glow {
+    position: absolute;
+    width: min(75%, 400px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(67,156,219,.13), transparent 68%);
 }
 
 .iso-scene {
-  position: relative;
-  width: 350px;
-  height: 340px;
-  transform: rotateX(55deg) rotateZ(-35deg);
-  transform-style: preserve-3d;
-  z-index: 1;
+    width: 330px;
+    height: 350px;
+    position: relative;
+    transform: rotate(-9deg);
 }
 
 .platform {
-  position: absolute;
-  width: 280px;
-  height: 220px;
-  left: 35px;
-  top: 65px;
-  background: linear-gradient(135deg, #ffffff, #e9f3fb);
-  border: 1px solid #cbdceb;
-  box-shadow:
-    20px 25px 0 #d3e2ee,
-    35px 40px 35px #102b461a;
-}
-
-.platform::before {
-  content: "";
-  position: absolute;
-  inset: 20px;
-  border: 1px solid #cbdceb;
-}
-
-.block {
-  position: absolute;
-  border: 1px solid #d4e4f0;
-  background: linear-gradient(145deg, #ffffff, #e7f2fa);
-  box-shadow: 12px 12px 0 #d4e3ed, 20px 22px 24px #102b4615;
-}
-
-.block-one {
-  width: 100px;
-  height: 100px;
-  left: 75px;
-  top: 75px;
-  transform: translateZ(65px);
-}
-
-.block-two {
-  width: 75px;
-  height: 75px;
-  left: 190px;
-  top: 115px;
-  transform: translateZ(35px);
-  background: linear-gradient(145deg, #38c98a, #119b63);
-  border-color: #0d975e;
-  box-shadow: 12px 12px 0 #087d50, 20px 22px 24px #102b4620;
+    position: absolute;
+    width: 280px;
+    height: 190px;
+    left: 25px;
+    top: 110px;
+    transform: rotateX(58deg) rotateZ(45deg);
+    border-radius: 25px;
+    background: linear-gradient(135deg, #edf7ff, #dceeea);
+    box-shadow: 22px 25px 0 #c5dfdf, 35px 40px 30px rgba(31,91,124,.12);
+    border: 1px solid #d6e8ef;
 }
 
 .phone {
-  position: absolute;
-  width: 78px;
-  height: 145px;
-  left: 120px;
-  top: 40px;
-  border: 5px solid #18344e;
-  border-radius: 12px;
-  background: white;
-  transform: translateZ(115px);
-  box-shadow: 10px 12px 0 #a9c3d8, 18px 22px 28px #102b4625;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    position: absolute;
+    width: 158px;
+    height: 280px;
+    left: 87px;
+    top: 25px;
+    padding: 10px;
+    border-radius: 27px;
+    background: linear-gradient(145deg, #284d70, #102a48);
+    box-shadow: 18px 22px 35px rgba(24,59,89,.25);
+    transform: rotateY(-18deg) rotateX(8deg) rotateZ(5deg);
 }
 
-.screen {
-  width: 57px;
-  height: 118px;
-  background: #102b46;
-  border-radius: 5px;
-  color: white;
-  text-align: center;
-  padding-top: 20px;
-  font-size: 8px;
+.phone-screen {
+    height: 100%;
+    width: 100%;
+    border-radius: 19px;
+    padding: 18px 12px;
+    background: linear-gradient(160deg, #ffffff, #f0f7fb);
+    overflow: hidden;
 }
 
-.screen strong {
-  display: block;
-  font-size: 19px;
-  margin: 13px 0;
-  color: #55d69a;
+.phone-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    color: #71849a;
+    margin-bottom: 23px;
 }
 
-.screen small {
-  color: #a9c9e8;
-  font-size: 7px;
+.phone-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #183c63;
 }
 
-.orbit {
-  position: absolute;
-  width: 310px;
-  height: 310px;
-  border: 1px solid #b9d6ee;
-  border-radius: 50%;
-  transform: rotateX(70deg) rotateZ(-15deg);
+.speed-number {
+    margin-top: 17px;
+    text-align: center;
+    color: #3989df;
+    font-size: 37px;
+    font-weight: 800;
+    letter-spacing: -2px;
 }
 
-.orbit-dot {
-  position: absolute;
-  top: 50px;
-  right: 40px;
-  width: 13px;
-  height: 13px;
-  background: var(--green);
-  border-radius: 50%;
-  box-shadow: 0 0 22px #16a36a70;
+.speed-unit {
+    text-align: center;
+    font-size: 8px;
+    color: #8ca0b2;
 }
 
-.stats {
-  background: #f7fbff;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 32px 8%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  text-align: center;
-  gap: 20px;
+.chart {
+    height: 75px;
+    margin-top: 17px;
+    border-radius: 10px;
+    background: #e7f2f8;
+    padding: 8px;
+}
+
+.chart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.stat-row {
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.stat {
+    flex: 1;
+    padding: 9px 5px;
+    border-radius: 8px;
+    background: #e8f5f2;
+    text-align: center;
 }
 
 .stat strong {
-  display: block;
-  color: var(--navy);
-  font-family: 'Manrope', sans-serif;
-  font-size: 18px;
+    display: block;
+    color: #219c87;
+    font-size: 10px;
 }
 
-.stat span {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 5px;
+.stat small {
+    font-size: 7px;
+    color: #8b9eae;
 }
 
-.section {
-  padding: 90px 8%;
-  text-align: center;
+.floating-card {
+    position: absolute;
+    padding: 13px 17px;
+    background: rgba(255,255,255,.95);
+    border: 1px solid #e5eef3;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(31,79,110,.12);
+    z-index: 3;
 }
 
-.section h2 {
-  font-family: 'Manrope', sans-serif;
-  color: var(--navy);
-  font-size: 36px;
-  margin: 18px 0;
-  letter-spacing: -1px;
+.card-one {
+    top: 75px;
+    right: 0;
 }
 
-.section-intro {
-  color: var(--muted);
-  max-width: 550px;
-  margin: auto;
-  line-height: 1.8;
-  font-size: 14px;
+.card-two {
+    bottom: 43px;
+    left: 0;
 }
 
-.product {
-  max-width: 920px;
-  margin: 50px auto 0;
-  padding: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  text-align: left;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 15px 45px #102b4609;
+.floating-card small {
+    display: block;
+    color: #8295a7;
+    font-size: 9px;
+    margin-bottom: 5px;
 }
 
-.product-info {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.app-icon {
-  width: 68px;
-  height: 68px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  color: white;
-  background: var(--navy);
-  font-size: 28px;
-}
-
-.product h3 {
-  color: var(--navy);
-  font-size: 21px;
-  margin-bottom: 8px;
-}
-
-.product p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.product-link {
-  flex-shrink: 0;
+.floating-card strong {
+    font-size: 14px;
+    color: #1d9b85;
 }
 
 footer {
-  padding: 35px 8%;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  color: var(--muted);
-  font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px solid #edf2f6;
+    color: #9aabba;
+    font-size: 10px;
+    z-index: 2;
 }
 
-footer .logo { font-size: 19px; }
+footer strong {
+    color: #52728e;
+    letter-spacing: 1px;
+}
 
-@media(max-width: 760px) {
-  nav { padding: 0 6%; }
-  .nav-right { gap: 12px; }
-  .nav-right a:not(.nav-cta) { display: none; }
+@media (max-width: 700px) {
+    .page {
+        padding: 22px 7%;
+    }
 
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 65px 7% 25px;
-    gap: 10px;
-  }
+    .header-label {
+        font-size: 9px;
+    }
 
-  h1 { letter-spacing: -2px; }
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 0;
+        padding-top: 25px;
+    }
 
-  .visual { min-height: 370px; }
+    .content {
+        text-align: center;
+        margin: 0 auto;
+    }
 
-  .iso-scene {
-    transform: scale(.85) rotateX(55deg) rotateZ(-35deg);
-  }
+    .eyebrow {
+        margin-bottom: 14px;
+    }
 
-  .stats { padding: 27px 5%; }
+    h1 {
+        font-size: clamp(38px, 10vw, 55px);
+        letter-spacing: -2px;
+        margin-bottom: 12px;
+    }
 
-  .stat strong { font-size: 15px; }
-  .stat span { font-size: 10px; }
+    .description {
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0 auto 17px;
+    }
 
-  .section { padding: 70px 7%; }
-  .section h2 { font-size: 29px; }
+    .download {
+        padding: 11px 19px;
+    }
 
-  .product {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 25px;
-  }
+    .visual {
+        min-height: 0;
+    }
 
-  .product-link { width: 100%; }
-  .product-link .btn { width: 100%; }
+    .iso-scene {
+        transform: scale(.75) rotate(-9deg);
+    }
 
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
+    .card-one {
+        right: -5px;
+        top: 5px;
+    }
+
+    .card-two {
+        left: -5px;
+        bottom: 0;
+    }
+
+    footer {
+        font-size: 8px;
+    }
+}
+
+@media (max-height: 650px) and (min-width: 701px) {
+    .page {
+        padding-top: 16px;
+        padding-bottom: 12px;
+    }
+
+    .iso-scene {
+        transform: scale(.78) rotate(-9deg);
+    }
+
+    .description {
+        margin-bottom: 18px;
+    }
+
+    .eyebrow {
+        margin-bottom: 14px;
+    }
 }
 </style>
 </head>
 
 <body>
+<div class="page">
 
-<nav>
-  <a href="#" class="logo">EQ<span>CONN</span></a>
-  <div class="nav-right">
-    <a href="#about">About</a>
-    <a href="#products">Products</a>
-    <a class="nav-cta" href="#products">Explore Products</a>
-  </div>
-</nav>
-
-<main>
-
-<section class="hero">
-  <div>
-    <div class="eyebrow">Independent Digital Studio</div>
-
-    <h1>
-      Building ideas<br>
-      into <span>digital</span><br>
-      experiences.
-    </h1>
-
-    <p class="intro">
-      EQCONN is an independent software development studio
-      focused on creating practical digital products,
-      meaningful technology, and thoughtful user experiences.
-    </p>
-
-    <div class="actions">
-      <a class="btn btn-primary"
-         href="https://play.google.com/store/apps/details?id=com.eqconn.apps.speedtracker"
-         target="_blank" rel="noopener">
-        Explore Speed Logger ↗
-      </a>
-
-      <a class="btn btn-secondary" href="#about">
-        Discover EQCONN
-      </a>
-    </div>
-  </div>
-
-  <div class="visual">
-    <div class="orbit">
-      <div class="orbit-dot"></div>
-    </div>
-
-    <div class="iso-scene">
-      <div class="platform"></div>
-      <div class="block block-one"></div>
-      <div class="block block-two"></div>
-
-      <div class="phone">
-        <div class="screen">
-          SPEED LOGGER
-          <strong>68.4</strong>
-          KM/H
-          <div style="margin-top:14px;color:#55d69a">● RECORDING</div>
-          <small>GPS ACTIVE</small>
+    <header>
+        <div class="brand">
+            <div class="brand-mark">E</div>
+            EQCONN
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="header-label">SOFTWARE & TECHNOLOGY</div>
+    </header>
 
-<section class="stats">
-  <div class="stat">
-    <strong>Digital Products</strong>
-    <span>Purpose-driven development</span>
-  </div>
+    <main>
+        <section class="content">
+            <div class="eyebrow">
+                <span class="dot"></span>
+                FEATURED APPLICATION
+            </div>
 
-  <div class="stat">
-    <strong>Technology</strong>
-    <span>Practical digital solutions</span>
-  </div>
+            <h1>
+                Track every<br>
+                journey with<br>
+                <span>precision.</span>
+            </h1>
 
-  <div class="stat">
-    <strong>User Experience</strong>
-    <span>Designed with intention</span>
-  </div>
-</section>
+            <p class="description">
+                Record your journeys, monitor speed, and analyze
+                your routes with Speed Logger. A simple GPS
+                tracking companion for your travels.
+            </p>
 
-<section class="section" id="about">
-  <div class="eyebrow">Who We Are</div>
+            <a class="download"
+               href="https://play.google.com/store/apps/details?id=com.eqconn.apps.speedtracker"
+               target="_blank"
+               rel="noopener noreferrer">
 
-  <h2>Technology with purpose.</h2>
+                <span class="play-icon">▶</span>
+                <span>
+                    <small>GET IT ON</small>
+                    <strong>Google Play</strong>
+                </span>
+            </a>
+        </section>
 
-  <p class="section-intro">
-    We believe great digital products begin with simple ideas,
-    thoughtful design, and a commitment to solving real problems.
-    Our focus is building useful tools that make everyday
-    experiences better.
-  </p>
-</section>
+        <section class="visual">
+            <div class="glow"></div>
 
-<section class="section" id="products" style="background:#f7fbff">
-  <div class="eyebrow">Our Product</div>
+            <div class="iso-scene">
+                <div class="platform"></div>
 
-  <h2>Explore what we build.</h2>
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-top">
+                            <span>9:41</span>
+                            <span>● ● ●</span>
+                        </div>
 
-  <p class="section-intro">
-    Our products combine practical functionality
-    with clean and intuitive digital experiences.
-  </p>
+                        <div class="phone-title">Speed Logger</div>
 
-  <div class="product">
-    <div class="product-info">
-      <div class="app-icon">↗</div>
+                        <div class="speed-number">68.5</div>
+                        <div class="speed-unit">KM / H</div>
 
-      <div>
-        <h3>Speed Logger</h3>
-        <p>
-          GPS-based trip recording, speed analytics,
-          and route visualization for Android.
-        </p>
-      </div>
-    </div>
+                        <div class="chart">
+                            <svg viewBox="0 0 120 55" preserveAspectRatio="none">
+                                <path d="M0 45 L15 35 L28 39 L43 18 L58 26 L73 12 L88 20 L103 5 L120 10"
+                                      fill="none"
+                                      stroke="#28ad9b"
+                                      stroke-width="3"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
 
-    <div class="product-link">
-      <a class="btn btn-primary"
-         href="https://play.google.com/store/apps/details?id=com.eqconn.apps.speedtracker"
-         target="_blank" rel="noopener">
-        Get the App ↗
-      </a>
-    </div>
-  </div>
-</section>
+                        <div class="stat-row">
+                            <div class="stat">
+                                <strong>12.8</strong>
+                                <small>KM</small>
+                            </div>
+                            <div class="stat">
+                                <strong>24:16</strong>
+                                <small>TIME</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-</main>
+                <div class="floating-card card-one">
+                    <small>GPS STATUS</small>
+                    <strong>● Connected</strong>
+                </div>
 
-<footer>
-  <div class="logo">EQ<span>CONN</span></div>
-  <div>© 2026 EQCONN. All rights reserved.</div>
-  <div>Independent Software Development Studio</div>
-</footer>
+                <div class="floating-card card-two">
+                    <small>ROUTE ANALYSIS</small>
+                    <strong>↗ Accurate tracking</strong>
+                </div>
+            </div>
+        </section>
+    </main>
 
+    <footer>
+        <span>© 2026 <strong>EQCONN</strong>. All rights reserved.</span>
+        <span>Built for better journeys.</span>
+    </footer>
+
+</div>
 </body>
 </html>
