@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8fbff">
-  <meta name="description" content="Discover Speed Logger by EQCONN, a GPS-based tracking application.">
+  <meta name="description" content="Speed Logger by EQCONN. Track journeys, analyze speed, visualize routes and export GPS trip data.">
 
   <title>EQCONN</title>
 
-  <!-- EQCONN Favicon -->
-  <link rel="icon" type="image/webp" href="eqconn-icon.webp">
-  <link rel="apple-touch-icon" href="eqconn-icon.webp">
+  <!-- Browser tab icon -->
+  <link rel="icon" type="image/webp" href="./eqconn-icon.webp">
+  <link rel="apple-touch-icon" href="./eqconn-icon.webp">
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -21,7 +21,7 @@
       --green: #16a66a;
       --dark: #17243a;
       --muted: #718096;
-      --bg: #f8fbff;
+      --background: #f8fbff;
     }
 
     * {
@@ -30,7 +30,8 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -40,9 +41,17 @@
       font-family: 'Inter', sans-serif;
       color: var(--dark);
       background:
-        radial-gradient(circle at 75% 45%, rgba(37,99,235,.09), transparent 32%),
-        radial-gradient(circle at 85% 85%, rgba(22,166,106,.07), transparent 28%),
-        var(--bg);
+        radial-gradient(
+          circle at 76% 43%,
+          rgba(37, 99, 235, 0.09),
+          transparent 33%
+        ),
+        radial-gradient(
+          circle at 85% 85%,
+          rgba(22, 166, 106, 0.07),
+          transparent 28%
+        ),
+        var(--background);
     }
 
     .page {
@@ -50,9 +59,9 @@
       height: 100vh;
       height: 100svh;
       min-height: 480px;
+      padding: 0 7%;
       display: flex;
       flex-direction: column;
-      padding: 0 7%;
       overflow: hidden;
     }
 
@@ -70,7 +79,9 @@
     /* HERO CONTENT */
 
     .content {
+      width: 100%;
       max-width: 540px;
+      position: relative;
       z-index: 2;
     }
 
@@ -87,12 +98,14 @@
     }
 
     .description {
+      max-width: 440px;
       color: var(--muted);
       font-size: 15px;
       line-height: 1.9;
-      max-width: 440px;
       margin-bottom: 30px;
     }
+
+    /* GOOGLE PLAY BUTTON */
 
     .actions {
       display: flex;
@@ -103,16 +116,17 @@
     .play-button {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 12px;
+      padding: 15px 23px;
+      border-radius: 12px;
       background: var(--blue);
       color: white;
       text-decoration: none;
-      padding: 15px 23px;
-      border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 9px 22px rgba(37,99,235,.22);
-      transition: .2s ease;
+      box-shadow: 0 9px 22px rgba(37, 99, 235, 0.22);
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .play-button:hover {
@@ -130,14 +144,14 @@
       line-height: 1.6;
     }
 
-    /* PHONE MOCKUP */
+    /* PHONE PRESENTATION */
 
     .visual {
       height: 100%;
       min-height: 0;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       position: relative;
       perspective: 1100px;
       transform: translateX(-65px);
@@ -147,16 +161,16 @@
       position: absolute;
       width: 360px;
       height: 360px;
-      background: linear-gradient(135deg, #dceaff, #dcf8ed);
       border-radius: 50%;
+      background: linear-gradient(135deg, #dceaff, #dcf8ed);
       filter: blur(40px);
-      opacity: .75;
+      opacity: 0.75;
     }
 
     .phone-wrap {
       position: relative;
-      transform: rotateY(-17deg) rotateX(5deg) rotateZ(-5deg);
       z-index: 2;
+      transform: rotateY(-17deg) rotateX(5deg) rotateZ(-5deg);
     }
 
     .phone {
@@ -164,19 +178,19 @@
       height: 590px;
       padding: 10px;
       border-radius: 39px;
+      position: relative;
       background: linear-gradient(145deg, #34435a, #101827);
       box-shadow:
-        22px 28px 45px rgba(24,43,75,.25),
-        inset 2px 2px 3px rgba(255,255,255,.35);
-      position: relative;
+        22px 28px 45px rgba(24, 43, 75, 0.25),
+        inset 2px 2px 3px rgba(255, 255, 255, 0.35);
     }
 
     .screen {
       width: 100%;
       height: 100%;
+      overflow: hidden;
       border-radius: 30px;
       background: white;
-      overflow: hidden;
       position: relative;
     }
 
@@ -193,11 +207,11 @@
 
     .float-card {
       position: absolute;
-      background: white;
-      border-radius: 14px;
-      padding: 14px 17px;
-      box-shadow: 0 12px 30px rgba(31,55,90,.12);
       z-index: 3;
+      padding: 14px 17px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(31, 55, 90, 0.12);
     }
 
     .float-card small {
@@ -231,8 +245,8 @@
       height: 58px;
       flex-shrink: 0;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       border-top: 1px solid #e9eef5;
       color: #9aa7b8;
       font-size: 10px;
@@ -246,7 +260,7 @@
       }
 
       main {
-        grid-template-columns: 1fr .9fr;
+        grid-template-columns: 1fr 0.9fr;
       }
 
       .visual {
@@ -254,7 +268,7 @@
       }
 
       .phone {
-        transform: scale(.83);
+        transform: scale(0.83);
       }
 
       .card-one {
@@ -278,26 +292,28 @@
       }
 
       .content {
-        text-align: center;
-        width: 100%;
         flex-shrink: 0;
+        width: 100%;
+        text-align: center;
       }
 
       h1 {
         font-size: clamp(32px, 8vw, 43px);
+        line-height: 1.13;
         letter-spacing: -2px;
         margin-bottom: 12px;
       }
 
       .description {
+        max-width: 340px;
+        margin: 0 auto 17px;
         font-size: 11px;
         line-height: 1.7;
-        margin: 0 auto 17px;
-        max-width: 340px;
       }
 
       .actions {
         justify-content: center;
+        gap: 12px;
       }
 
       .play-button {
@@ -310,8 +326,8 @@
       }
 
       .visual {
-        width: 100%;
         flex: 1;
+        width: 100%;
         min-height: 0;
         transform: none;
       }
@@ -324,7 +340,7 @@
       .phone {
         width: 290px;
         height: 590px;
-        transform: scale(.61);
+        transform: scale(0.61);
       }
 
       .phone-wrap {
@@ -332,7 +348,7 @@
       }
 
       .float-card {
-        transform: scale(.75);
+        transform: scale(0.75);
       }
 
       .card-one {
@@ -355,7 +371,7 @@
 
     @media (max-height: 650px) and (min-width: 601px) {
       .phone {
-        transform: scale(.78);
+        transform: scale(0.78);
       }
 
       h1 {
@@ -374,7 +390,7 @@
 
     <main>
 
-      <!-- HERO CONTENT -->
+      <!-- HERO SECTION -->
 
       <section class="content">
 
@@ -407,9 +423,10 @@
           </div>
 
         </div>
+
       </section>
 
-      <!-- PHONE MOCKUP -->
+      <!-- SPEED LOGGER PHONE MOCKUP -->
 
       <section class="visual">
 
@@ -422,7 +439,7 @@
             <div class="screen">
 
               <img
-                src="speed-logger-screen.webp"
+                src="./speed-logger-screen.webp"
                 alt="Speed Logger application screenshot"
                 class="app-screenshot"
               >
