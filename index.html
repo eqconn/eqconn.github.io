@@ -6,23 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Speed Logger — GPS speedometer and trip recorder for your driving journeys.">
+
   <title>EQCONN</title>
 
-  <!-- EQCONN favicon -->
+  <!-- EQCONN Favicon -->
   <link rel="icon" type="image/webp" href="./eqconn-icon.webp">
   <link rel="apple-touch-icon" href="./eqconn-icon.webp">
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --yellow: #ffd600;
-      --yellow-dark: #efc400;
       --black: #111111;
       --gray: #555555;
-      --light-gray: #eeeeee;
       --white: #ffffff;
     }
 
@@ -32,16 +32,17 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
-      min-height: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--white);
       color: var(--black);
-      overflow: hidden;
     }
 
     .page {
@@ -57,16 +58,16 @@
           rgba(246, 246, 246, .9),
           transparent 42%
         ),
-        #fff;
+        #ffffff;
     }
 
-    /* BACKGROUND DECORATION */
+    /* BACKGROUND ROAD */
 
     .background-road {
       position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      inset: 0;
       pointer-events: none;
       z-index: 0;
     }
@@ -113,7 +114,7 @@
       display: grid;
       place-items: center;
       border-radius: 21px;
-      background: white;
+      background: #ffffff;
       box-shadow:
         0 3px 12px rgba(0,0,0,.11),
         0 1px 3px rgba(0,0,0,.06);
@@ -164,7 +165,7 @@
 
     .description {
       max-width: 465px;
-      color: #444;
+      color: #444444;
       font-size: clamp(15px, 1.65vw, 21px);
       line-height: 1.55;
       font-weight: 400;
@@ -189,7 +190,7 @@
       padding: 15px 23px;
       border-radius: 9px;
       background: var(--black);
-      color: white;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
@@ -198,14 +199,14 @@
     }
 
     .play-button:hover {
-      background: #333;
+      background: #333333;
       transform: translateY(-3px);
     }
 
     .play-button svg {
       width: 19px;
       height: 19px;
-      fill: white;
+      fill: #ffffff;
     }
 
     /* RIGHT VISUAL */
@@ -220,7 +221,7 @@
       min-width: 0;
     }
 
-    /* ISOMETRIC MAP */
+    /* MAP ILLUSTRATION */
 
     .map-scene {
       position: absolute;
@@ -240,60 +241,7 @@
       filter: drop-shadow(0 12px 12px rgba(0,0,0,.08));
     }
 
-    /* PHONE */
-
-    .phone-wrap {
-      position: relative;
-      z-index: 4;
-      transform: translate(15px, 0)
-                 rotateY(-13deg)
-                 rotateZ(7deg);
-    }
-
-    .phone {
-      position: relative;
-      width: 290px;
-      height: 590px;
-      padding: 9px;
-      border-radius: 43px;
-      background: linear-gradient(135deg, #292929, #050505 55%, #454545);
-      box-shadow:
-        19px 25px 45px rgba(0,0,0,.23),
-        inset 2px 2px 3px rgba(255,255,255,.4);
-    }
-
-    .phone::before {
-      content: "";
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 75px;
-      height: 18px;
-      border-radius: 20px;
-      background: #080808;
-      z-index: 3;
-    }
-
-    .phone-screen {
-      width: 100%;
-      height: 100%;
-      border-radius: 35px;
-      overflow: hidden;
-      background: white;
-      position: relative;
-    }
-
-    .phone-screen img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      background: white;
-    }
-
-    /* ROAD PIN */
+    /* LOCATION PIN */
 
     .location-pin {
       position: absolute;
@@ -310,7 +258,53 @@
       height: 100%;
     }
 
-    /* DECORATIVE SHADOW */
+    /* PHONE */
+
+    .phone-wrap {
+      position: relative;
+      z-index: 4;
+      transform:
+        translate(15px, 0)
+        rotateY(-13deg)
+        rotateZ(7deg);
+    }
+
+    .phone {
+      position: relative;
+      width: 290px;
+      height: 590px;
+      padding: 9px;
+      border-radius: 43px;
+      background: linear-gradient(
+        135deg,
+        #292929,
+        #050505 55%,
+        #454545
+      );
+      box-shadow:
+        19px 25px 45px rgba(0,0,0,.23),
+        inset 2px 2px 3px rgba(255,255,255,.4);
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 35px;
+      overflow: hidden;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .phone-screen img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #ffffff;
+    }
+
+    /* PHONE SHADOW */
 
     .phone-shadow {
       position: absolute;
@@ -337,7 +331,7 @@
       justify-content: space-between;
       align-items: center;
       border-top: 1px solid #eeeeee;
-      color: #999;
+      color: #999999;
       font-size: 10px;
     }
 
@@ -359,6 +353,13 @@
         height: 65px;
       }
 
+      .phone-wrap {
+        transform:
+          translate(5px, 0)
+          rotateY(-10deg)
+          rotateZ(6deg);
+      }
+
       .phone {
         transform: scale(.83);
       }
@@ -376,106 +377,96 @@
     /* MOBILE */
 
     @media (max-width: 600px) {
-      body {
-        overflow: auto;
-      }
-
       .page {
-        height: auto;
-        min-height: 100svh;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .background-road {
-        height: 100%;
+        min-height: 0;
       }
 
       main {
-        height: auto;
-        flex: 1;
+        height: calc(100% - 45px);
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        padding: 35px 23px 15px;
+        justify-content: flex-start;
+        padding: 24px 23px 0;
       }
 
       .content {
         width: 100%;
         text-align: left;
         padding: 0;
+        flex-shrink: 0;
       }
 
       .product-brand {
         gap: 12px;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
       }
 
       .app-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
+        width: 55px;
+        height: 55px;
+        border-radius: 15px;
       }
 
       .app-icon svg {
-        width: 41px;
-        height: 41px;
+        width: 39px;
+        height: 39px;
       }
 
       .product-name {
-        font-size: 24px;
+        font-size: 23px;
       }
 
       h1 {
         max-width: 100%;
-        font-size: clamp(40px, 10vw, 55px);
+        font-size: clamp(38px, 9.5vw, 52px);
         line-height: 1.08;
-        letter-spacing: -2.7px;
-        margin-bottom: 15px;
+        letter-spacing: -2.5px;
+        margin-bottom: 13px;
       }
 
       .description {
-        font-size: 15px;
-        line-height: 1.55;
-        margin-bottom: 19px;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 16px;
         max-width: 350px;
       }
 
       .yellow-line {
         width: 55px;
         height: 7px;
-        margin-bottom: 20px;
+        margin-bottom: 17px;
       }
 
       .play-button {
-        padding: 13px 18px;
-        font-size: 12px;
+        padding: 12px 17px;
+        font-size: 11px;
       }
 
       .visual {
         width: 100%;
-        height: 440px;
-        min-height: 440px;
-        flex: 0 0 440px;
-        margin-top: 10px;
+        height: auto;
+        min-height: 0;
+        flex: 1;
+        margin-top: 5px;
       }
 
       .phone-wrap {
-        transform: translate(35px, 0)
-                   rotateY(-10deg)
-                   rotateZ(6deg);
+        transform:
+          translate(25px, 0)
+          rotateY(-10deg)
+          rotateZ(6deg);
       }
 
       .phone {
         width: 290px;
         height: 590px;
-        transform: scale(.68);
+        transform: scale(.59);
       }
 
       .map-scene {
-        width: 230px;
-        height: 180px;
+        width: 220px;
+        height: 170px;
         left: -12%;
         top: 28%;
       }
@@ -494,18 +485,15 @@
       }
 
       footer {
-        position: relative;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        margin: 0 23px;
-        height: 48px;
-        min-height: 48px;
+        position: absolute;
+        left: 23px;
+        right: 23px;
+        height: 45px;
         font-size: 8px;
       }
     }
 
-    /* VERY SMALL MOBILE */
+    /* SMALL MOBILE */
 
     @media (max-width: 380px) {
       main {
@@ -514,21 +502,16 @@
       }
 
       h1 {
-        font-size: 39px;
-      }
-
-      .visual {
-        height: 390px;
-        min-height: 390px;
-        flex-basis: 390px;
+        font-size: 37px;
       }
 
       .phone {
-        transform: scale(.59);
+        transform: scale(.51);
       }
 
       footer {
-        margin: 0 18px;
+        left: 18px;
+        right: 18px;
       }
     }
 
@@ -541,12 +524,14 @@
 </head>
 
 <body>
+
   <div class="page">
 
-    <!-- YELLOW ROAD BACKGROUND -->
+    <!-- BACKGROUND ROAD -->
 
     <div class="background-road" aria-hidden="true">
       <svg viewBox="0 0 1440 850" preserveAspectRatio="xMidYMid slice">
+
         <path
           d="M 360 900 C 480 720, 720 700, 900 590 S 1200 430, 1510 300"
           fill="none"
@@ -571,38 +556,44 @@
           stroke-dasharray="30 35"
           stroke-linecap="round"
         />
+
       </svg>
     </div>
 
     <main>
 
-      <!-- LEFT SIDE -->
+      <!-- LEFT CONTENT -->
 
       <section class="content">
 
         <div class="product-brand">
 
           <div class="app-icon">
-            <!-- GPS SPEEDOMETER ICON -->
+
             <svg viewBox="0 0 64 64" fill="none">
               <path
                 d="M32 3C16.5 3 6 14.3 6 28.5C6 45 32 62 32 62S58 45 58 28.5C58 14.3 47.5 3 32 3Z"
                 fill="#111111"
               />
-              <circle cx="32" cy="28" r="17" fill="white"/>
+
+              <circle cx="32" cy="28" r="17" fill="#ffffff"/>
+
               <path
                 d="M19 30a13 13 0 0 1 26 0"
                 stroke="#111111"
                 stroke-width="4"
                 stroke-linecap="round"
               />
+
               <path
                 d="M32 29L41 20"
                 stroke="#111111"
                 stroke-width="4"
                 stroke-linecap="round"
               />
+
               <circle cx="32" cy="29" r="3.5" fill="#111111"/>
+
               <path
                 d="M22 36h20"
                 stroke="#111111"
@@ -610,6 +601,7 @@
                 stroke-linecap="round"
               />
             </svg>
+
           </div>
 
           <div class="product-name">Speed Logger</div>
@@ -637,18 +629,20 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 3.8v16.4L20 12 6 3.8z"/>
           </svg>
+
           Get it on Google Play
         </a>
 
       </section>
 
-      <!-- RIGHT SIDE -->
+      <!-- RIGHT VISUAL -->
 
       <section class="visual">
 
         <!-- ISOMETRIC MAP -->
 
         <div class="map-scene" aria-hidden="true">
+
           <svg viewBox="0 0 400 280">
 
             <path
@@ -690,25 +684,29 @@
             <circle cx="235" cy="102" r="8" fill="#ffd600"/>
 
           </svg>
+
         </div>
 
         <!-- LOCATION PIN -->
 
         <div class="location-pin" aria-hidden="true">
+
           <svg viewBox="0 0 60 72">
             <path
               d="M30 1C13.5 1 1 13.5 1 29C1 47 30 71 30 71S59 47 59 29C59 13.5 46.5 1 30 1Z"
               fill="#ffd600"
             />
-            <circle cx="30" cy="28" r="10" fill="white"/>
+
+            <circle cx="30" cy="28" r="10" fill="#ffffff"/>
           </svg>
+
         </div>
 
         <!-- PHONE SHADOW -->
 
         <div class="phone-shadow"></div>
 
-        <!-- SMARTPHONE WITH REAL APP SCREENSHOT -->
+        <!-- REAL SPEED LOGGER SCREENSHOT -->
 
         <div class="phone-wrap">
 
@@ -718,7 +716,7 @@
 
               <img
                 src="./speed-logger-screen.webp"
-                alt="Speed Logger showing route map, annotation details and speed legend"
+                alt="Speed Logger application showing route map, annotation details and speed legend"
               >
 
             </div>
@@ -731,11 +729,14 @@
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
       <span>© 2026 EQCONN. All rights reserved.</span>
       <span>Built for better journeys.</span>
     </footer>
 
   </div>
+
 </body>
 </html>
