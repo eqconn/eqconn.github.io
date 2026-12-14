@@ -9,11 +9,11 @@
 
   <title>EQCONN</title>
 
-  <!-- EQCONN Favicon -->
+  <!-- EQCONN favicon -->
   <link rel="icon" type="image/webp" href="./eqconn-icon.webp">
   <link rel="apple-touch-icon" href="./eqconn-icon.webp">
 
-  <!-- Google Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
     :root {
       --yellow: #ffd600;
       --black: #111111;
-      --gray: #555555;
       --white: #ffffff;
+      --gray: #454545;
     }
 
     * {
@@ -40,8 +40,8 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--white);
       color: var(--black);
+      background: var(--white);
       overflow: hidden;
     }
 
@@ -50,13 +50,13 @@
       width: 100%;
       height: 100vh;
       height: 100svh;
-      min-height: 480px;
+      min-height: 520px;
       overflow: hidden;
       background:
         radial-gradient(
-          ellipse at 72% 43%,
-          rgba(246, 246, 246, .9),
-          transparent 42%
+          ellipse at 75% 45%,
+          #f0f5fa 0%,
+          transparent 43%
         ),
         #ffffff;
     }
@@ -66,16 +66,14 @@
     .background-road {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
       z-index: 0;
+      pointer-events: none;
     }
 
     .background-road svg {
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
     }
 
     /* MAIN LAYOUT */
@@ -86,68 +84,75 @@
       width: 100%;
       height: calc(100% - 55px);
       display: grid;
-      grid-template-columns: 48% 52%;
+      grid-template-columns: 52% 48%;
       align-items: center;
       padding: 0 5.4%;
     }
 
-    /* PRODUCT CONTENT */
+    /* LEFT CONTENT */
 
     .content {
       position: relative;
       z-index: 5;
-      max-width: 590px;
-      padding-bottom: 8px;
+      width: 100%;
+      max-width: 730px;
+      padding-bottom: 5px;
     }
+
+    /* PRODUCT BRAND */
 
     .product-brand {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 17px;
       margin-bottom: 38px;
     }
 
     .app-icon {
-      width: 78px;
-      height: 78px;
+      width: 88px;
+      height: 88px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      border-radius: 21px;
+      border-radius: 22px;
       background: #ffffff;
+      overflow: hidden;
       box-shadow:
-        0 3px 12px rgba(0,0,0,.11),
-        0 1px 3px rgba(0,0,0,.06);
+        0 4px 15px rgba(0,0,0,.10),
+        0 1px 3px rgba(0,0,0,.05);
     }
 
-    .app-icon svg {
-      width: 53px;
-      height: 53px;
+    .app-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .product-name {
-      font-size: clamp(24px, 2.5vw, 34px);
+      font-size: clamp(28px, 3vw, 39px);
       font-weight: 800;
-      letter-spacing: -1.3px;
+      letter-spacing: -1.5px;
     }
 
     /* HEADLINE */
 
     h1 {
-      max-width: 620px;
-      font-size: clamp(48px, 5.3vw, 76px);
-      line-height: 1.06;
-      letter-spacing: -4px;
-      font-weight: 800;
+      max-width: 760px;
+      font-size: clamp(62px, 6.5vw, 94px);
+      line-height: 1.02;
+      letter-spacing: -4.8px;
+      font-weight: 900;
       font-style: italic;
-      margin-bottom: 23px;
+      margin-bottom: 26px;
     }
 
     .highlight {
       position: relative;
-      display: inline;
+      display: inline-block;
       z-index: 1;
       white-space: nowrap;
+      padding: 0 4px 2px;
     }
 
     .highlight::before {
@@ -156,46 +161,48 @@
       z-index: -1;
       left: -5px;
       right: -7px;
-      top: 9%;
+      top: 8%;
       bottom: 1%;
       background: var(--yellow);
-      border-radius: 8px;
+      border-radius: 9px;
       transform: rotate(-1deg);
     }
 
+    /* DESCRIPTION */
+
     .description {
-      max-width: 465px;
-      color: #444444;
-      font-size: clamp(15px, 1.65vw, 21px);
+      max-width: 560px;
+      color: var(--gray);
+      font-size: clamp(19px, 1.8vw, 24px);
       line-height: 1.55;
       font-weight: 400;
       margin-bottom: 28px;
     }
 
     .yellow-line {
-      width: 69px;
+      width: 76px;
       height: 9px;
       background: var(--yellow);
       border-radius: 20px;
       margin-bottom: 30px;
     }
 
-    /* GOOGLE PLAY BUTTON */
+    /* GOOGLE PLAY */
 
     .play-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 15px 23px;
-      border-radius: 9px;
+      padding: 18px 27px;
+      border-radius: 10px;
       background: var(--black);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       text-decoration: none;
-      transition: .2s ease;
-      box-shadow: 0 6px 16px rgba(0,0,0,.14);
+      box-shadow: 0 7px 18px rgba(0,0,0,.15);
+      transition: background .2s ease, transform .2s ease;
     }
 
     .play-button:hover {
@@ -204,58 +211,43 @@
     }
 
     .play-button svg {
-      width: 19px;
-      height: 19px;
+      width: 21px;
+      height: 21px;
       fill: #ffffff;
     }
 
     /* RIGHT VISUAL */
 
     .visual {
-      height: 100%;
       position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
       display: flex;
       justify-content: center;
       align-items: center;
       perspective: 1300px;
-      min-width: 0;
     }
 
-    /* ISOMETRIC MAP */
+    /* MAP ILLUSTRATION */
 
     .map-scene {
       position: absolute;
-      width: 330px;
-      height: 235px;
-      left: -1%;
+      z-index: 1;
+      width: 390px;
+      height: 285px;
+      left: -2%;
       top: 28%;
       transform: rotate(-13deg) skewY(5deg);
-      opacity: .88;
-      z-index: 1;
+      opacity: .94;
     }
 
     .map-scene svg {
       width: 100%;
       height: 100%;
+      display: block;
       overflow: visible;
-      filter: drop-shadow(0 12px 12px rgba(0,0,0,.08));
-    }
-
-    /* LOCATION PIN */
-
-    .location-pin {
-      position: absolute;
-      z-index: 3;
-      left: 2%;
-      top: 17%;
-      width: 56px;
-      height: 68px;
-      filter: drop-shadow(0 5px 5px rgba(0,0,0,.12));
-    }
-
-    .location-pin svg {
-      width: 100%;
-      height: 100%;
+      filter: drop-shadow(0 12px 12px rgba(0,0,0,.07));
     }
 
     /* PHONE MOCKUP */
@@ -264,35 +256,34 @@
       position: relative;
       z-index: 4;
       transform:
-        translate(15px, 0)
+        translate(20px, 0)
         rotateY(-13deg)
-        rotateZ(7deg);
+        rotateZ(6deg);
     }
 
     .phone {
       position: relative;
-      width: 290px;
-      height: 590px;
+      width: 310px;
+      height: 630px;
       padding: 9px;
-      border-radius: 43px;
+      border-radius: 45px;
       background: linear-gradient(
         135deg,
-        #292929,
+        #303030,
         #050505 55%,
         #454545
       );
       box-shadow:
-        19px 25px 45px rgba(0,0,0,.23),
+        20px 28px 48px rgba(0,0,0,.23),
         inset 2px 2px 3px rgba(255,255,255,.4);
     }
 
     .phone-screen {
       width: 100%;
       height: 100%;
-      border-radius: 35px;
+      border-radius: 36px;
       overflow: hidden;
       background: #ffffff;
-      position: relative;
     }
 
     .phone-screen img {
@@ -304,18 +295,16 @@
       background: #ffffff;
     }
 
-    /* PHONE SHADOW */
-
     .phone-shadow {
       position: absolute;
       z-index: 2;
-      width: 310px;
-      height: 34px;
-      bottom: 12%;
-      right: 8%;
+      width: 320px;
+      height: 35px;
+      bottom: 11%;
+      right: 5%;
       border-radius: 50%;
-      background: rgba(0,0,0,.13);
-      filter: blur(18px);
+      background: rgba(0,0,0,.14);
+      filter: blur(19px);
     }
 
     /* FOOTER */
@@ -323,13 +312,13 @@
     footer {
       position: absolute;
       z-index: 5;
-      bottom: 0;
       left: 5.4%;
       right: 5.4%;
+      bottom: 0;
       height: 55px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       border-top: 1px solid #eeeeee;
       color: #999999;
       font-size: 10px;
@@ -337,40 +326,33 @@
 
     /* TABLET */
 
-    @media (max-width: 900px) {
+    @media (max-width: 1050px) {
       main {
-        grid-template-columns: 47% 53%;
+        grid-template-columns: 51% 49%;
         padding: 0 4%;
       }
 
       h1 {
-        font-size: clamp(42px, 6vw, 57px);
-        letter-spacing: -3px;
-      }
-
-      .app-icon {
-        width: 68px;
-        height: 68px;
-      }
-
-      .phone-wrap {
-        transform:
-          translate(5px, 0)
-          rotateY(-10deg)
-          rotateZ(6deg);
-      }
-
-      .phone {
-        transform: scale(.83);
-      }
-
-      .map-scene {
-        width: 260px;
-        left: -10%;
+        font-size: clamp(55px, 6.5vw, 72px);
+        letter-spacing: -3.5px;
       }
 
       .product-brand {
-        margin-bottom: 28px;
+        margin-bottom: 30px;
+      }
+
+      .app-icon {
+        width: 75px;
+        height: 75px;
+      }
+
+      .phone {
+        transform: scale(.82);
+      }
+
+      .map-scene {
+        width: 290px;
+        left: -9%;
       }
     }
 
@@ -383,11 +365,10 @@
       }
 
       .page {
+        width: 100%;
         height: auto;
         min-height: 100svh;
         overflow: hidden;
-        display: flex;
-        flex-direction: column;
       }
 
       main {
@@ -397,76 +378,67 @@
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
-        padding: 30px 23px 10px;
+        padding: 30px 23px 0;
       }
 
       .content {
-        width: 100%;
         max-width: none;
-        text-align: left;
         padding: 0;
         flex-shrink: 0;
       }
 
-      /* LARGER APP IDENTITY */
+      /* BIGGER PRODUCT LOGO */
 
       .product-brand {
-        gap: 14px;
-        margin-bottom: 28px;
+        gap: 15px;
+        margin-bottom: 34px;
       }
 
       .app-icon {
-        width: 68px;
-        height: 68px;
-        border-radius: 18px;
-      }
-
-      .app-icon svg {
-        width: 49px;
-        height: 49px;
+        width: 78px;
+        height: 78px;
+        border-radius: 19px;
       }
 
       .product-name {
-        font-size: 28px;
-        letter-spacing: -1.1px;
+        font-size: 30px;
+        letter-spacing: -1.2px;
       }
 
-      /* LARGER HEADLINE */
+      /* BIGGER HEADLINE */
 
       h1 {
         max-width: 100%;
-        font-size: clamp(46px, 11vw, 62px);
-        line-height: 1.08;
-        letter-spacing: -2.8px;
-        margin-bottom: 18px;
+        font-size: clamp(49px, 11.8vw, 69px);
+        line-height: 1.04;
+        letter-spacing: -3px;
+        margin-bottom: 21px;
       }
 
-      .highlight::before {
-        left: -4px;
-        right: -6px;
-        border-radius: 7px;
+      .highlight {
+        padding: 0 3px 2px;
       }
 
-      /* LARGER DESCRIPTION */
+      /* BIGGER DESCRIPTION */
 
       .description {
-        font-size: 17px;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        max-width: 390px;
-      }
-
-      .yellow-line {
-        width: 69px;
-        height: 8px;
+        max-width: 100%;
+        font-size: 18px;
+        line-height: 1.55;
         margin-bottom: 23px;
       }
 
-      /* LARGER BUTTON */
+      .yellow-line {
+        width: 75px;
+        height: 8px;
+        margin-bottom: 25px;
+      }
+
+      /* BIGGER BUTTON */
 
       .play-button {
-        padding: 15px 21px;
-        font-size: 13px;
+        padding: 17px 23px;
+        font-size: 14px;
         gap: 12px;
       }
 
@@ -478,43 +450,35 @@
       /* PHONE AREA */
 
       .visual {
-        width: 100%;
-        height: 480px;
-        min-height: 480px;
-        flex: 0 0 480px;
-        margin-top: 15px;
+        height: 500px;
+        min-height: 500px;
+        flex: 0 0 500px;
+        margin-top: 12px;
       }
 
       .phone-wrap {
         transform:
-          translate(25px, 0)
+          translate(20px, 0)
           rotateY(-10deg)
           rotateZ(6deg);
       }
 
       .phone {
-        width: 290px;
-        height: 590px;
+        width: 310px;
+        height: 630px;
         transform: scale(.64);
       }
 
       .map-scene {
-        width: 230px;
+        width: 240px;
         height: 180px;
-        left: -12%;
-        top: 28%;
-      }
-
-      .location-pin {
-        width: 44px;
-        height: 53px;
-        left: 3%;
-        top: 14%;
+        left: -13%;
+        top: 27%;
       }
 
       .phone-shadow {
-        width: 230px;
-        right: 4%;
+        width: 240px;
+        right: 2%;
         bottom: 9%;
       }
 
@@ -541,12 +505,12 @@
       }
 
       .product-name {
-        font-size: 25px;
+        font-size: 26px;
       }
 
       h1 {
-        font-size: 43px;
-        letter-spacing: -2.3px;
+        font-size: 45px;
+        letter-spacing: -2.5px;
       }
 
       .description {
@@ -554,9 +518,9 @@
       }
 
       .visual {
-        height: 410px;
-        min-height: 410px;
-        flex-basis: 410px;
+        height: 430px;
+        min-height: 430px;
+        flex-basis: 430px;
       }
 
       .phone {
@@ -619,52 +583,31 @@
 
       <section class="content">
 
+        <!-- ORIGINAL SPEED LOGGER SVG LOGO -->
+
         <div class="product-brand">
 
           <div class="app-icon">
-
-            <svg viewBox="0 0 64 64" fill="none">
-              <path
-                d="M32 3C16.5 3 6 14.3 6 28.5C6 45 32 62 32 62S58 45 58 28.5C58 14.3 47.5 3 32 3Z"
-                fill="#111111"
-              />
-
-              <circle cx="32" cy="28" r="17" fill="#ffffff"/>
-
-              <path
-                d="M19 30a13 13 0 0 1 26 0"
-                stroke="#111111"
-                stroke-width="4"
-                stroke-linecap="round"
-              />
-
-              <path
-                d="M32 29L41 20"
-                stroke="#111111"
-                stroke-width="4"
-                stroke-linecap="round"
-              />
-
-              <circle cx="32" cy="29" r="3.5" fill="#111111"/>
-
-              <path
-                d="M22 36h20"
-                stroke="#111111"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-            </svg>
-
+            <img
+              src="./speed-logger-icon.svg"
+              alt="Speed Logger icon"
+            >
           </div>
 
-          <div class="product-name">Speed Logger</div>
+          <div class="product-name">
+            Speed Logger
+          </div>
 
         </div>
+
+        <!-- HEADLINE -->
 
         <h1>
           Measure. Track.<br>
           <span class="highlight">Explore.</span>
         </h1>
+
+        <!-- DESCRIPTION -->
 
         <p class="description">
           GPS speedometer and trip recorder
@@ -673,17 +616,21 @@
 
         <div class="yellow-line"></div>
 
+        <!-- GOOGLE PLAY -->
+
         <a
           class="play-button"
           href="https://play.google.com/store/apps/details?id=com.eqconn.apps.speedtracker"
           target="_blank"
           rel="noopener noreferrer"
         >
+
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 3.8v16.4L20 12 6 3.8z"/>
           </svg>
 
           Get it on Google Play
+
         </a>
 
       </section>
@@ -692,11 +639,13 @@
 
       <section class="visual">
 
-        <!-- ISOMETRIC MAP -->
+        <!-- MAP WITH ATTACHED LOCATION PIN -->
 
         <div class="map-scene" aria-hidden="true">
 
           <svg viewBox="0 0 400 280">
+
+            <!-- MAP SURFACE -->
 
             <path
               d="M35 75 L200 8 L370 88 L205 270 Z"
@@ -710,19 +659,28 @@
               stroke-width="7"
             />
 
+            <!-- MAP STREETS -->
+
             <path
-              d="M65 83 L215 21 M102 117 L254 53 M140 153 L291 89 M177 190 L329 124"
+              d="M65 83 L215 21
+                 M102 117 L254 53
+                 M140 153 L291 89
+                 M177 190 L329 124"
               stroke="#ffffff"
               stroke-width="9"
               fill="none"
             />
 
             <path
-              d="M100 48 L270 130 M65 112 L235 194 M145 16 L315 98"
+              d="M100 48 L270 130
+                 M65 112 L235 194
+                 M145 16 L315 98"
               stroke="#ffffff"
               stroke-width="8"
               fill="none"
             />
+
+            <!-- ROUTE -->
 
             <path
               d="M104 184 L184 155 L235 102"
@@ -736,21 +694,30 @@
             <circle cx="104" cy="184" r="8" fill="#ffd600"/>
             <circle cx="235" cy="102" r="8" fill="#ffd600"/>
 
-          </svg>
+            <!-- LOCATION PIN ATTACHED TO MAP -->
 
-        </div>
+            <g transform="translate(235 102)">
 
-        <!-- LOCATION PIN -->
+              <path
+                d="M0 -74
+                   C-22 -74 -39 -57 -39 -36
+                   C-39 -10 0 24 0 24
+                   C0 24 39 -10 39 -36
+                   C39 -57 22 -74 0 -74Z"
+                fill="#ffd600"
+                stroke="#ffffff"
+                stroke-width="4"
+              />
 
-        <div class="location-pin" aria-hidden="true">
+              <circle
+                cx="0"
+                cy="-38"
+                r="12"
+                fill="#ffffff"
+              />
 
-          <svg viewBox="0 0 60 72">
-            <path
-              d="M30 1C13.5 1 1 13.5 1 29C1 47 30 71 30 71S59 47 59 29C59 13.5 46.5 1 30 1Z"
-              fill="#ffd600"
-            />
+            </g>
 
-            <circle cx="30" cy="28" r="10" fill="#ffffff"/>
           </svg>
 
         </div>
@@ -759,7 +726,7 @@
 
         <div class="phone-shadow"></div>
 
-        <!-- REAL APPLICATION SCREENSHOT -->
+        <!-- SMARTPHONE -->
 
         <div class="phone-wrap">
 
